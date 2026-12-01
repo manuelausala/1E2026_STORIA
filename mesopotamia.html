@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MESOPOTAMIA CLASH • Storia in 60 Secondi</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & VARIABILI (Card Game Style - High Contrast, Zero Stress)
+       ========================================================================== */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-subtle: #CBD5E1;
+
+      --brand-primary: #2563EB;
+      --brand-dark: #1E3A8A;
+      --brand-soft: #EFF6FF;
+
+      --gold-bg: #FEF3C7;
+      --gold-border: #F59E0B;
+      --gold-text: #92400E;
+
+      --green-bg: #DCFCE7;
+      --green-border: #16A34A;
+      --green-text: #14532D;
+
+      --orange-bg: #FFEDD5;
+      --orange-border: #EA580C;
+      --orange-text: #7C2D12;
+
+      --sky-bg: #E0F2FE;
+      --sky-border: #0284C4;
+      --sky-text: #0C4A6E;
+
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Verdana, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 52px;
+      border-radius: var(--radius-lg);
+      font-weight: 800;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       2. HEADER & HUD GAMIFICATION
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid #E2E8F0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      color: #FFFFFF;
+      font-size: 1.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #0F172A;
+    }
+
+    .brand-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      border: 2px solid;
+    }
+
+    .pill-cards {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: var(--gold-text);
+    }
+
+    .pill-xp {
+      background: var(--brand-soft);
+      border-color: #93C5FD;
+      color: var(--brand-dark);
+    }
+
+    .btn-download {
+      background: #16A34A;
+      color: #FFFFFF;
+      border: 2px solid #14532D;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.82rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-download:hover {
+      background: #15803D;
+    }
+
+    /* ==========================================================================
+       3. CONTAINER & TAB BAR PRINCIPALE (3 MODALITÀ LIBERE)
+       ========================================================================== */
+    .main-container {
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.1rem 1rem 3rem;
+      flex: 1;
+    }
+
+    .control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.55rem 0.85rem;
+    }
+
+    .freedom-note {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      min-height: 38px;
+      padding: 0.35rem 0.8rem;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .mode-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .mode-btn.turbo.active {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .nav-tab {
+      background: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.8rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      text-align: center;
+    }
+
+    .nav-tab:hover {
+      border-color: #93C5FD;
+      color: var(--text-main);
+    }
+
+    .nav-tab.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-dark);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .tab-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+    }
+
+    .tab-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .view-panel {
+      display: none;
+      animation: popIn 0.2s ease-out;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       4. TAB 1: POWER CARDS (CARTE COLLEZIONABILI STILE CLASH)
+       ========================================================================== */
+    .cards-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.5rem 0.95rem;
+      min-height: 44px;
+      font-size: 0.84rem;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .power-card {
+      background: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: transform 0.2s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .power-card.unlocked {
+      border: 3px solid var(--gold-border);
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 38%);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.18);
+    }
+
+    .pcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pcard-era {
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border-subtle);
+    }
+
+    .power-card.unlocked .pcard-era {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: var(--gold-text);
+    }
+
+    .pcard-status {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .power-card.unlocked .pcard-status {
+      color: #D97706;
+    }
+
+    .pcard-hero {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .pcard-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border-subtle);
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .power-card.unlocked .pcard-avatar {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+    }
+
+    .pcard-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    /* Micro-domanda lampo sulla carta bloccata */
+    .unlock-gate {
+      background: var(--bg-soft);
+      border: 2px dashed #94A3B8;
+      border-radius: var(--radius-lg);
+      padding: 0.85rem;
+    }
+
+    .gate-q {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1E293B;
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+
+    .gate-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .gate-opt {
+      background: #FFFFFF;
+      border: 2px solid #93C5FD;
+      color: var(--brand-dark);
+      font-size: 0.84rem;
+      padding: 0.55rem 0.4rem;
+      min-height: 48px;
+    }
+
+    .gate-opt:hover {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .gate-nudge {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--orange-text);
+      text-align: center;
+      display: none;
+    }
+
+    /* 3 Pillole Ultra-Corte + Frase-Bomba (quando sbloccata) */
+    .pills-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .stat-pill-row {
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      padding: 0.5rem 0.7rem;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0F172A;
+      border-left: 4px solid var(--gold-border);
+    }
+
+    .oral-bomb {
+      background: var(--green-bg);
+      border: 2px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--green-text);
+    }
+
+    /* ==========================================================================
+       5. TAB 2: ARENA SFIDA (10 ROUND + COMBO + TURBO TIMER OPZIONALE)
+       ========================================================================== */
+    .arena-box {
+      background: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem 1.2rem;
+      box-shadow: var(--shadow-md);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .arena-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .round-badge {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 2px solid #93C5FD;
+    }
+
+    .combo-badge {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #9A3412;
+      background: var(--orange-bg);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 2px solid var(--orange-border);
+      transition: transform 0.2s;
+    }
+
+    .combo-badge.pulse {
+      transform: scale(1.16);
+    }
+
+    .turbo-timer {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: #DC2626;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .turbo-timer.show {
+      display: inline-block;
+    }
+
+    .progress-rail {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.35rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #2563EB, #16A34A);
+      transition: width 0.3s ease;
+    }
+
+    .challenge-type-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6D28D9;
+      background: #EDE9FE;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .challenge-prompt {
+      background: var(--bg-soft);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1rem;
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: #0F172A;
+      text-align: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .choices-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .choices-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .choice-btn {
+      background: #FFFFFF;
+      border: 3px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 1rem;
+      padding: 0.95rem 0.75rem;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-align: center;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+      transform: translateY(-2px);
+    }
+
+    .choice-btn.btn-true-style {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .choice-btn.btn-false-style {
+      border-color: var(--orange-border);
+      background: var(--orange-bg);
+      color: var(--orange-text);
+    }
+
+    .choice-btn.correct {
+      background: var(--green-bg) !important;
+      border-color: var(--green-border) !important;
+      color: var(--green-text) !important;
+    }
+
+    .choice-btn.dodged {
+      background: #F1F5F9 !important;
+      border-color: #94A3B8 !important;
+      color: #64748B !important;
+      opacity: 0.65;
+    }
+
+    .arena-feedback {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+      display: none;
+    }
+
+    .arena-feedback.show {
+      display: block;
+      animation: popIn 0.2s ease;
+    }
+
+    .arena-feedback.win {
+      background: var(--green-bg);
+      border: 2px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    .arena-feedback.nudge {
+      background: var(--orange-bg);
+      border: 2px solid var(--orange-border);
+      color: var(--orange-text);
+    }
+
+    .btn-next-round {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: 3px solid var(--brand-dark);
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      margin-top: 0.9rem;
+    }
+
+    /* Schermata Fine Arena */
+    .rank-box {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border: 3px solid var(--gold-border);
+      border-radius: var(--radius-xl);
+      padding: 1.35rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+
+    .score-report {
+      background: #0F172A;
+      color: #FDE68A;
+      padding: 0.95rem;
+      border-radius: var(--radius-md);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      text-align: left;
+      white-space: pre-wrap;
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       6. TAB 3: MAPPA ORALE (LINEA TEMPO + 3 BOX + SVG MAPPA + INTERROGAZIONE)
+       ========================================================================== */
+    .oral-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    /* Linea del tempo orizzontale */
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.5rem;
+    }
+
+    .tl-step {
+      background: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      padding: 0.65rem 0.35rem;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      text-align: center;
+    }
+
+    .tl-step.active {
+      background: var(--brand-primary);
+      border-color: var(--brand-dark);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .tl-year {
+      font-size: 0.72rem;
+      font-weight: 900;
+      opacity: 0.85;
+    }
+
+    .tl-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    /* Griglia Mappa Visiva: 3 Box Giganti + Mini Mappa SVG */
+    .oral-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .three-boxes {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .giant-box {
+      border-radius: var(--radius-xl);
+      padding: 1.15rem 1.25rem;
+      border: 3px solid;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.2s;
+      position: relative;
+    }
+
+    .giant-box:hover {
+      transform: translateY(-2px);
+    }
+
+    .box-sky {
+      background: var(--sky-bg);
+      border-color: var(--sky-border);
+      color: var(--sky-text);
+    }
+
+    .box-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .box-orange {
+      background: var(--orange-bg);
+      border-color: var(--orange-border);
+      color: var(--orange-text);
+    }
+
+    .gbox-head {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
+      opacity: 0.85;
+    }
+
+    .gbox-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    /* Modalità Interrogazione: copre le parole chiave fino al clic */
+    .giant-box.hidden-mode .gbox-val {
+      background: rgba(15, 23, 42, 0.14);
+      color: transparent;
+      border-radius: 8px;
+      user-select: none;
+    }
+
+    .giant-box.hidden-mode::after {
+      content: '👁️ Tocca per svelare';
+      position: absolute;
+      bottom: 14px;
+      left: 20px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    /* Mini Mappa SVG Interattiva */
+    .svg-map-card {
+      background: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .svg-map-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-lg);
+      background: #E0F2FE;
+      border: 2px solid #BAE6FD;
+      display: block;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .map-pin:hover circle {
+      stroke-width: 4;
+    }
+
+    .oral-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1rem;
+    }
+
+    .btn-exam-toggle {
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 2px solid #0F172A;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-exam-toggle.active {
+      background: #D97706;
+      border-color: #92400E;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 2px solid #F59E0B;
+      padding: 0.7rem 1.1rem;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
+      transform: translateY(150%);
+      opacity: 0;
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 780px) {
+      .timeline-bar { grid-template-columns: repeat(3, 1fr); }
+      .oral-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .nav-tab { padding: 0.65rem 0.3rem; }
+      .tab-title { font-size: 0.8rem; }
+      .timeline-bar { grid-template-columns: repeat(2, 1fr); }
+      .choices-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER FISSO CON CONTATORE CARTE (0/7), XP E DOWNLOAD
+       ========================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-box">
+        <div class="brand-logo">⚔️</div>
+        <div>
+          <div class="brand-title">MESOPOTAMIA CLASH</div>
+          <div class="brand-tag">Storia in 60 Secondi • Scegli tu da dove partire</div>
+        </div>
+      </div>
+
+      <div class="hud-bar">
+        <div class="hud-pill pill-cards">🃏 <span id="uiUnlocked">0</span>/7 Carte</div>
+        <div class="hud-pill pill-xp">⚡ <span id="uiXp">0</span> XP</div>
+        <button type="button" class="btn-download" onclick="downloadHtmlFile()">
+          ⬇️ Scarica mesopotamia.html
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       CONTENITORE PRINCIPALE
+       ========================================================================== -->
+  <main class="main-container">
+    <!-- Barra Autonomia & Selettore Relax / Turbo 60s -->
+    <div class="control-strip">
+      <div class="freedom-note">🕹️ Nessun obbligo: esplora le carte, sfida l'arena o prepara l'orale!</div>
+      <div class="mode-switch" role="group" aria-label="Modalità di gioco">
+        <button type="button" class="mode-btn active" id="btnModeRelax" onclick="setGameMode('relax')">
+          😎 Modalità Relax
+        </button>
+        <button type="button" class="mode-btn turbo" id="btnModeTurbo" onclick="setGameMode('turbo')">
+          ⏱️ Modalità Turbo 60s
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Bar Chiara in Alto -->
+    <nav class="nav-tabs" aria-label="Modalità principali">
+      <button type="button" class="nav-tab active" data-tab="cards" onclick="switchTab('cards')">
+        <span class="tab-title">🃏 CARTE POTERE (7)</span>
+        <span class="tab-sub">Sblocca i 7 mazzi</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="arena" onclick="switchTab('arena')">
+        <span class="tab-title">🎮 ARENA SFIDA (10 ROUND)</span>
+        <span class="tab-sub">Combo & Dopamina</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="oral" onclick="switchTab('oral')">
+        <span class="tab-title">🗺️ MAPPA ORALE</span>
+        <span class="tab-sub">3 Box + Mappa SVG</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================================
+         TAB 1: CARTE POTERE (7)
+         ======================================================================== -->
+    <section id="panel-cards" class="view-panel active">
+      <div class="cards-toolbar">
+        <div style="font-weight:800; font-size:0.9rem; color:var(--text-muted);">
+          Rispondi al mini-quiz lampo su ogni carta per sbloccarla!
+        </div>
+        <button type="button" class="btn-ghost" onclick="unlockAllCards()">
+          🔓 Sblocca tutte subito
+        </button>
+      </div>
+      <div class="deck-grid" id="deckGrid"></div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 2: ARENA SFIDA (10 ROUND)
+         ======================================================================== -->
+    <section id="panel-arena" class="view-panel">
+      <div class="arena-box" id="arenaBox"></div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 3: MAPPA ORALE
+         ======================================================================== -->
+    <section id="panel-oral" class="view-panel">
+      <div class="oral-layout" id="oralLayout"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">⚡ Carta Sbloccata! +15 XP</div>
+
+  <script>
+    /* ==========================================================================
+       1. STATO GLOBALE
+       ========================================================================== */
+    const state = {
+      xp: 0,
+      unlockedCards: new Set(),
+      mode: 'relax', // 'relax' | 'turbo'
+      // Arena Sfida (10 Round)
+      roundIdx: 0,
+      combo: 0,
+      maxCombo: 0,
+      cleanHits: 0,
+      roundCleared: false,
+      roundHadMiss: false,
+      turboSeconds: 60,
+      turboTimerId: null,
+      turboExpired: false,
+      // Mappa Orale
+      oralIdx: 0,
+      examHideMode: false,
+      revealedBoxes: new Set()
+    };
+
+    /* ==========================================================================
+       2. DATABASE CONTENUTI ULTRA-SINTETICI (ZERO MURI DI TESTO)
+       ========================================================================== */
+    const POWER_CARDS = [
+      {
+        id: 1,
+        era: 'AMBIENTE',
+        emoji: '🌊',
+        name: 'MESOPOTAMIA',
+        gateQ: 'Quali 2 fiumi la bagnano?',
+        gateOpts: ['Tigre ed Eufrate', 'Nilo e Po'],
+        gateCorrect: 0,
+        pills: [
+          '📍 Dove: Tra Tigre ed Eufrate',
+          '💧 Tecnica: Irrigazione a solchi',
+          '⚔️ Punto debole: Nessuna barriera = invasioni'
+        ],
+        bomb: '«La Mesopotamia sta tra Tigre ed Eufrate ed è molto fertile.»'
+      },
+      {
+        id: 2,
+        era: '3000 a.C.',
+        emoji: '🏛️',
+        name: 'SUMERI',
+        gateQ: 'Che scrittura inventarono?',
+        gateOpts: ['Geroglifici', 'Cuneiforme'],
+        gateCorrect: 1,
+        pills: [
+          '🏙️ Organizzazione: Città-stato (Ur, Uruk)',
+          '⚡ Superpotere: Scrittura cuneiforme + ruota',
+          '👑 Simboli: Ziggurat e Re Lugal'
+        ],
+        bomb: '«I Sumeri vivevano in città-stato e inventarono la scrittura cuneiforme.»'
+      },
+      {
+        id: 3,
+        era: '2300 a.C.',
+        emoji: '👑',
+        name: 'ACCADI',
+        gateQ: 'Chi unificò per primo la regione?',
+        gateOpts: ['Re Sargon I', 'Faraone Cheope'],
+        gateCorrect: 0,
+        pills: [
+          '🗡️ Leader: Re Sargon I',
+          '🌍 Record: Primo impero unitario',
+          '🏰 Centro: Capitale Akkad'
+        ],
+        bomb: '«Nel 2300 a.C. Sargon I degli Accadi creò il primo impero.»'
+      },
+      {
+        id: 4,
+        era: '1792 a.C.',
+        emoji: '📜',
+        name: 'BABILONESI (Hammurabi)',
+        gateQ: 'Cosa fece scrivere Hammurabi?',
+        gateOpts: ['Le prime leggi scritte', 'Un libro di ricette'],
+        gateCorrect: 0,
+        pills: [
+          '⏳ Epoca: Periodo Paleobabilonese',
+          '⚖️ Superpotere: Codice di Hammurabi (leggi)',
+          '🏗️ Opere: Acquedotti e canali'
+        ],
+        bomb: '«Hammurabi emanò il Codice con le prime leggi scritte della storia.»'
+      },
+      {
+        id: 5,
+        era: '2000-1200 a.C.',
+        emoji: '🐎',
+        name: 'HITTITI',
+        gateQ: 'Qual era la loro arma segreta?',
+        gateOpts: ['Armi in ferro + carri', 'Nave a vapore'],
+        gateCorrect: 0,
+        pills: [
+          '🏰 Base: Capitale Hattusa (Anatolia)',
+          '🗡️ Segreto: Lavorazione del FERRO + carri',
+          '🛡️ Scontro: Kadesh vs Egizi (1274 a.C.)'
+        ],
+        bomb: '«Gli Hittiti avevano armi in ferro e sfidarono gli Egizi a Kadesh.»'
+      },
+      {
+        id: 6,
+        era: '800-612 a.C.',
+        emoji: '🛡️',
+        name: 'ASSIRI',
+        gateQ: 'Come governavano i popoli vinti?',
+        gateOpts: ['Con terrore e guerrieri', 'Con regali e feste'],
+        gateCorrect: 0,
+        pills: [
+          '🔥 Stile: Guerrieri feroci e temuti',
+          '🏙️ Capitali: Assur e Ninive',
+          '💥 Fine: Impero enorme crolla per rivolte'
+        ],
+        bomb: '«Gli Assiri avevano capitali Assur e Ninive e governavano col terrore.»'
+      },
+      {
+        id: 7,
+        era: '625-539 a.C.',
+        emoji: '✨',
+        name: 'NEOBABILONESI',
+        gateQ: 'Chi conquistò Babilonia nel 539 a.C.?',
+        gateOpts: ['I Persiani', 'I Vichinghi'],
+        gateCorrect: 0,
+        pills: [
+          '👑 Sovrano: Re Nabucodonosor II',
+          '🌆 Città: Babilonia cosmopolita',
+          '🏁 Epilogo: Conquistati dai Persiani (539 a.C.)'
+        ],
+        bomb: '«Nabucodonosor II rese Babilonia cosmopolita fino all’arrivo dei Persiani.»'
+      }
+    ];
+
+    // 10 ROUND VARIATI PER L'ARENA SFIDA
+    const ARENA_ROUNDS = [
+      // Round 1-4: CHI È? (3 pulsanti grandi)
+      {
+        type: 'chi',
+        badge: 'ROUND 1/10 • 🔍 CHI È?',
+        prompt: '«Segreto del FERRO e carri da guerra veloci»',
+        options: [
+          { label: '🏛️ Sumeri', ok: false },
+          { label: '🐎 Hittiti', ok: true },
+          { label: '🛡️ Assiri', ok: false }
+        ],
+        hint: 'Partivano dall’Anatolia (Hattusa) con carri trainati da cavalli!'
+      },
+      {
+        type: 'chi',
+        badge: 'ROUND 2/10 • 🔍 CHI È?',
+        prompt: '«Inventarono la scrittura cuneiforme e la ruota»',
+        options: [
+          { label: '🏛️ Sumeri', ok: true },
+          { label: '👑 Accadi', ok: false },
+          { label: '✨ Neobabilonesi', ok: false }
+        ],
+        hint: 'Vivevano nelle città-stato di Ur e Uruk nel 3000 a.C.!'
+      },
+      {
+        type: 'chi',
+        badge: 'ROUND 3/10 • 🔍 CHI È?',
+        prompt: '«Emanò il primo codice di leggi scritte della storia»',
+        options: [
+          { label: '🛡️ Assiri', ok: false },
+          { label: '📜 Babilonesi (Hammurabi)', ok: true },
+          { label: '🐎 Hittiti', ok: false }
+        ],
+        hint: 'Il suo nome inizia con la H: Hammurabi!'
+      },
+      {
+        type: 'chi',
+        badge: 'ROUND 4/10 • 🔍 CHI È?',
+        prompt: '«Guerrieri feroci con due capitali: Assur e Ninive»',
+        options: [
+          { label: '👑 Accadi', ok: false },
+          { label: '🏛️ Sumeri', ok: false },
+          { label: '🛡️ Assiri', ok: true }
+        ],
+        hint: 'La prima capitale si chiamava proprio Assur!'
+      },
+      // Round 5-7: VERO O TRAPPOLA? (2 pulsantoni)
+      {
+        type: 'tf',
+        badge: 'ROUND 5/10 • ⚡ VERO O TRAPPOLA?',
+        prompt: '«I Sumeri crearono un unico grande impero»',
+        isTrue: false,
+        hint: 'È una TRAPPOLA! I Sumeri erano divisi in tante città-stato (Ur, Uruk, Lagash).'
+      },
+      {
+        type: 'tf',
+        badge: 'ROUND 6/10 • ⚡ VERO O TRAPPOLA?',
+        prompt: '«Sargon I degli Accadi unificò per primo la Mesopotamia»',
+        isTrue: true,
+        hint: 'È VERO! Nel 2300 a.C. Sargon I creò il primo impero con capitale Akkad.'
+      },
+      {
+        type: 'tf',
+        badge: 'ROUND 7/10 • ⚡ VERO O TRAPPOLA?',
+        prompt: '«Nel 539 a.C. Babilonia fu conquistata dai Persiani»',
+        isTrue: true,
+        hint: 'È VERO! Così finì l’Impero Neobabilonese di Nabucodonosor II.'
+      },
+      // Round 8-10: METTI IN ORDINE! (Quale viene PRIMA nella storia?)
+      {
+        type: 'order',
+        badge: 'ROUND 8/10 • ⏳ QUALE VIENE PRIMA?',
+        prompt: 'Chi arriva PRIMA nella storia?',
+        options: [
+          { label: '🏛️ Sumeri (3000 a.C.)', ok: true },
+          { label: '🛡️ Assiri (800 a.C.)', ok: false }
+        ],
+        hint: 'I Sumeri sono i primi in assoluto (3000 a.C.)!'
+      },
+      {
+        type: 'order',
+        badge: 'ROUND 9/10 • ⏳ QUALE VIENE PRIMA?',
+        prompt: 'Chi arriva PRIMA nella storia?',
+        options: [
+          { label: '✨ Neobabilonesi (625 a.C.)', ok: false },
+          { label: '👑 Accadi di Sargon I (2300 a.C.)', ok: true }
+        ],
+        hint: 'Gli Accadi (2300 a.C.) arrivano molto prima dei Neobabilonesi (625 a.C.)!'
+      },
+      {
+        type: 'order',
+        badge: 'ROUND 10/10 • ⏳ QUALE VIENE PRIMA?',
+        prompt: 'Chi arriva PRIMA nella storia?',
+        options: [
+          { label: '📜 Hammurabi (1792 a.C.)', ok: true },
+          { label: '🐎 Battaglia di Kadesh (1274 a.C.)', ok: false }
+        ],
+        hint: 'Avanti Cristo si conta all’indietro: 1792 a.C. viene prima del 1274 a.C.!'
+      }
+    ];
+
+    // TAPPE PER LA MAPPA ORALE (3 BOX MASSIMO 4-5 PAROLE CIASCUNO + PIN SVG)
+    const ORAL_STAGES = [
+      {
+        year: '3000 a.C.',
+        name: 'Sumeri',
+        emoji: '🏛️',
+        pinId: 'pin-sumeri',
+        whereWhen: 'Sud Mesopotamia • 3000 a.C.',
+        whatDo: 'Città-stato, ziggurat, scrittura cuneiforme',
+        howEnds: 'Conquistati dagli Accadi'
+      },
+      {
+        year: '2300 a.C.',
+        name: 'Accadi',
+        emoji: '👑',
+        pinId: 'pin-accadi',
+        whereWhen: 'Capitale Akkad • 2300 a.C.',
+        whatDo: 'Sargon I unifica tutto',
+        howEnds: 'Invasione dei nomadi Gutei'
+      },
+      {
+        year: '1792 a.C.',
+        name: 'Hammurabi',
+        emoji: '📜',
+        pinId: 'pin-babilonia',
+        whereWhen: 'Babilonia • 1792 a.C.',
+        whatDo: 'Codice di leggi scritte',
+        howEnds: 'Saccheggio Hittiti e Cassiti'
+      },
+      {
+        year: '1274 a.C.',
+        name: 'Hittiti',
+        emoji: '🐎',
+        pinId: 'pin-hittiti',
+        whereWhen: 'Anatolia (Hattusa) • 1274 a.C.',
+        whatDo: 'Ferro, carri, sfida a Kadesh',
+        howEnds: 'Invasione Popoli del Mare'
+      },
+      {
+        year: '800 a.C.',
+        name: 'Assiri',
+        emoji: '🛡️',
+        pinId: 'pin-assiri',
+        whereWhen: 'Assur e Ninive • 800 a.C.',
+        whatDo: 'Guerrieri feroci, impero enorme',
+        howEnds: 'Distrutti da Babilonesi e Medi'
+      },
+      {
+        year: '625-539 a.C.',
+        name: 'Neobabilonesi',
+        emoji: '✨',
+        pinId: 'pin-babilonia',
+        whereWhen: 'Babilonia • 625-539 a.C.',
+        whatDo: 'Nabucodonosor II, città cosmopolita',
+        howEnds: 'Conquistati dai Persiani'
+      }
+    ];
+
+    /* ==========================================================================
+       3. NOTIFICHE, XP E MODALITÀ RELAX / TURBO 60S
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+    }
+
+    function addXP(amount, label) {
+      state.xp += amount;
+      document.getElementById('uiXp').textContent = state.xp;
+      showToast(label || `+${amount} XP!`);
+    }
+
+    function updateCardsCounter() {
+      document.getElementById('uiUnlocked').textContent = state.unlockedCards.size;
+    }
+
+    function setGameMode(newMode) {
+      state.mode = newMode;
+      document.getElementById('btnModeRelax').classList.toggle('active', newMode === 'relax');
+      document.getElementById('btnModeTurbo').classList.toggle('active', newMode === 'turbo');
+
+      if (newMode === 'turbo') {
+        startTurboTimer();
+        showToast('⏱️ Modalità Turbo 60s attiva!');
+      } else {
+        stopTurboTimer();
+        showToast('😎 Modalità Relax attiva!');
+      }
+      renderArena();
+    }
+
+    function startTurboTimer() {
+      stopTurboTimer();
+      state.turboSeconds = 60;
+      state.turboExpired = false;
+      state.turboTimerId = setInterval(() => {
+        if (state.roundIdx >= ARENA_ROUNDS.length) {
+          stopTurboTimer();
+          return;
+        }
+        state.turboSeconds--;
+        const timerEl = document.getElementById('turboTimerBadge');
+        if (timerEl) timerEl.textContent = `⏱️ ${state.turboSeconds}s`;
+
+        if (state.turboSeconds <= 0) {
+          stopTurboTimer();
+          state.turboExpired = true;
+          renderArena();
+        }
+      }, 1000);
+    }
+
+    function stopTurboTimer() {
+      if (state.turboTimerId) {
+        clearInterval(state.turboTimerId);
+        state.turboTimerId = null;
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+      });
+    }
+
+    /* ==========================================================================
+       4. TAB 1: CARTE POTERE (7)
+       ========================================================================== */
+    function renderDeck() {
+      const grid = document.getElementById('deckGrid');
+      grid.innerHTML = POWER_CARDS.map(card => {
+        const isUnlocked = state.unlockedCards.has(card.id);
+        return `
+          <article class="power-card ${isUnlocked ? 'unlocked' : ''}" id="pcard-${card.id}">
+            <div>
+              <div class="pcard-top">
+                <span class="pcard-era">${card.era}</span>
+                <span class="pcard-status">${isUnlocked ? '⭐ SBLOCCATA' : '🔒 BLOCCATA'}</span>
+              </div>
+              <div class="pcard-hero" style="margin-top:0.65rem;">
+                <div class="pcard-avatar">${card.emoji}</div>
+                <h3 class="pcard-name">${card.name}</h3>
+              </div>
+            </div>
+
+            ${isUnlocked ? `
+              <div class="pills-stack">
+                ${card.pills.map(p => `<div class="stat-pill-row">${p}</div>`).join('')}
+              </div>
+              <div class="oral-bomb">🗣️ Orale: ${card.bomb}</div>
+            ` : `
+              <div class="unlock-gate">
+                <div class="gate-q">⚡ ${card.gateQ}</div>
+                <div class="gate-btns">
+                  ${card.gateOpts.map((opt, idx) => `
+                    <button type="button" class="gate-opt" onclick="tryUnlockCard(${card.id}, ${idx})">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="gate-nudge" id="nudge-${card.id}">Colpo schivato! Riprova l'altro pulsante 😉</div>
+              </div>
+            `}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function tryUnlockCard(cardId, optIdx) {
+      const card = POWER_CARDS.find(c => c.id === cardId);
+      if (!card) return;
+      if (optIdx === card.gateCorrect) {
+        state.unlockedCards.add(cardId);
+        updateCardsCounter();
+        addXP(15, `🃏 Carta ${card.name} Sbloccata! +15 XP`);
+        renderDeck();
+      } else {
+        const nudge = document.getElementById(`nudge-${cardId}`);
+        if (nudge) nudge.style.display = 'block';
+      }
+    }
+
+    function unlockAllCards() {
+      POWER_CARDS.forEach(c => state.unlockedCards.add(c.id));
+      updateCardsCounter();
+      renderDeck();
+      showToast('🔓 Tutte e 7 le carte sbloccate!');
+    }
+
+    /* ==========================================================================
+       5. TAB 2: ARENA SFIDA (10 ROUND + COMBO STREAK)
+       ========================================================================== */
+    function renderArena() {
+      const box = document.getElementById('arenaBox');
+      const total = ARENA_ROUNDS.length;
+
+      if (state.turboExpired && state.roundIdx < total) {
+        box.innerHTML = `
+          <div style="text-align:center; padding:1rem;">
+            <div style="font-size:3rem;">⏱️</div>
+            <h2 style="font-size:1.45rem; font-weight:900; margin:0.4rem 0;">Tempo Scaduto nella Turbo 60s!</h2>
+            <p style="color:var(--text-muted); font-weight:700; margin-bottom:1.15rem;">
+              Sei arrivato al Round ${state.roundIdx + 1}/10. Riprova oppure passa alla Modalità Relax!
+            </p>
+            <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn-next-round" style="margin:0;" onclick="restartArena()">🔄 Riprova 60s</button>
+              <button type="button" class="btn-ghost" onclick="setGameMode('relax')">😎 Continua in Relax</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.roundIdx >= total) {
+        renderArenaFinish(box);
+        return;
+      }
+
+      const r = ARENA_ROUNDS[state.roundIdx];
+      const pct = Math.round((state.roundIdx / total) * 100);
+
+      let controlsHtml = '';
+      if (r.type === 'chi') {
+        controlsHtml = `
+          <div class="choices-3">
+            ${r.options.map((opt, idx) => `
+              <button type="button" class="choice-btn" id="cbtn-${idx}" ${state.roundCleared ? 'disabled' : ''} onclick="handleChoiceThree(${idx})">
+                ${opt.label}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (r.type === 'tf') {
+        controlsHtml = `
+          <div class="choices-2">
+            <button type="button" class="choice-btn btn-true-style" id="cbtn-true" ${state.roundCleared ? 'disabled' : ''} onclick="handleChoiceTF(true)">
+              ✅ VERO
+            </button>
+            <button type="button" class="choice-btn btn-false-style" id="cbtn-false" ${state.roundCleared ? 'disabled' : ''} onclick="handleChoiceTF(false)">
+              ❌ TRAPPOLA!
+            </button>
+          </div>
+        `;
+      } else if (r.type === 'order') {
+        controlsHtml = `
+          <div class="choices-2">
+            ${r.options.map((opt, idx) => `
+              <button type="button" class="choice-btn" id="cbtn-${idx}" ${state.roundCleared ? 'disabled' : ''} onclick="handleChoiceThree(${idx})">
+                ${opt.label}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      box.innerHTML = `
+        <div class="arena-hud">
+          <span class="round-badge">ROUND ${state.roundIdx + 1} / ${total}</span>
+          <span class="turbo-timer ${state.mode === 'turbo' ? 'show' : ''}" id="turboTimerBadge">⏱️ ${state.turboSeconds}s</span>
+          <span class="combo-badge ${state.combo >= 2 ? 'pulse' : ''}">🔥 Combo x${Math.max(1, state.combo)}</span>
+        </div>
+
+        <div class="progress-rail">
+          <div class="progress-bar" style="width:${pct}%;"></div>
+        </div>
+
+        <div style="text-align:center;">
+          <span class="challenge-type-tag">${r.badge}</span>
+          <div class="challenge-prompt">${r.prompt}</div>
+        </div>
+
+        ${controlsHtml}
+
+        <div class="arena-feedback" id="arenaFb"></div>
+
+        ${state.roundCleared ? `
+          <div style="text-align:center;">
+            <button type="button" class="btn-next-round" onclick="nextArenaRound()">
+              ${state.roundIdx === total - 1 ? '🏆 VEDI GRADO RAGGIUNTO' : 'PROSSIMO ROUND ➡️'}
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function handleChoiceThree(idx) {
+      if (state.roundCleared) return;
+      const r = ARENA_ROUNDS[state.roundIdx];
+      const chosen = r.options[idx];
+
+      if (chosen.ok) {
+        onRoundWin(`cbtn-${idx}`, r.hint);
+      } else {
+        onRoundMiss(`cbtn-${idx}`, r.hint);
+      }
+    }
+
+    function handleChoiceTF(val) {
+      if (state.roundCleared) return;
+      const r = ARENA_ROUNDS[state.roundIdx];
+      const btnId = val ? 'cbtn-true' : 'cbtn-false';
+
+      if (val === r.isTrue) {
+        onRoundWin(btnId, r.hint);
+      } else {
+        onRoundMiss(btnId, r.hint);
+      }
+    }
+
+    function onRoundWin(btnId, infoText) {
+      state.roundCleared = true;
+      state.combo++;
+      if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+      if (!state.roundHadMiss) state.cleanHits++;
+
+      const bonus = state.combo >= 3 ? 20 : 10;
+      addXP(bonus, state.combo >= 2 ? `🔥 Combo x${state.combo}! +${bonus} XP` : `🎯 Colpo a segno! +${bonus} XP`);
+
+      renderArena();
+      const btn = document.getElementById(btnId);
+      if (btn) btn.classList.add('correct');
+      const fb = document.getElementById('arenaFb');
+      fb.className = 'arena-feedback show win';
+      fb.textContent = `💥 Colpo perfetto! ${infoText}`;
+    }
+
+    function onRoundMiss(btnId, hintText) {
+      state.combo = 0;
+      state.roundHadMiss = true;
+      const btn = document.getElementById(btnId);
+      if (btn) {
+        btn.classList.add('dodged');
+        btn.disabled = true;
+      }
+      const fb = document.getElementById('arenaFb');
+      fb.className = 'arena-feedback show nudge';
+      fb.textContent = `🛡️ Colpo schivato! Indizio: ${hintText}`;
+    }
+
+    function nextArenaRound() {
+      state.roundIdx++;
+      state.roundCleared = false;
+      state.roundHadMiss = false;
+      renderArena();
+    }
+
+    function restartArena() {
+      state.roundIdx = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.cleanHits = 0;
+      state.roundCleared = false;
+      state.roundHadMiss = false;
+      state.turboExpired = false;
+      if (state.mode === 'turbo') startTurboTimer();
+      renderArena();
+    }
+
+    function renderArenaFinish(box) {
+      stopTurboTimer();
+      let rankTitle = '⚔️ Guerriero della Mesopotamia';
+      if (state.cleanHits >= 9) rankTitle = '👑 Leggenda della Mesopotamia';
+      else if (state.cleanHits >= 7) rankTitle = '🏛️ Stratega di Babilonia';
+
+      const dateStr = new Date().toLocaleDateString('it-IT');
+      const report =
+`=== MESOPOTAMIA CLASH • RISULTATO ===
+Data: ${dateStr}
+Grado: ${rankTitle}
+Round vinti al 1° colpo: ${state.cleanHits}/10
+Combo Massima: x${Math.max(1, state.maxCombo)}
+Carte Sbloccate: ${state.unlockedCards.size}/7
+Punti XP Totali: ${state.xp} XP
+======================================`;
+
+      box.innerHTML = `
+        <div style="text-align:center;">
+          <div style="font-size:3.2rem;">🏆</div>
+          <h2 style="font-size:1.45rem; font-weight:900; margin-top:0.3rem;">ARENA COMPLETATA!</h2>
+
+          <div class="rank-box">
+            <div style="font-size:0.78rem; font-weight:900; text-transform:uppercase; color:var(--gold-text);">Grado Sbloccato</div>
+            <div style="font-size:1.45rem; font-weight:900; color:#0F172A; margin:0.25rem 0;">${rankTitle}</div>
+            <div style="font-size:0.88rem; font-weight:800; color:var(--gold-text);">
+              10/10 Round • Combo Max x${Math.max(1, state.maxCombo)} • ${state.xp} XP
+            </div>
+          </div>
+
+          <pre id="arenaReportText" class="score-report">${report}</pre>
+
+          <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn-download" style="min-height:52px; font-size:0.92rem; padding:0.75rem 1.2rem;" onclick="copyArenaReport()">
+              📋 Copia punteggio per il prof
+            </button>
+            <button type="button" class="btn-next-round" style="margin:0;" onclick="switchTab('oral')">
+              🗺️ Vai alla Mappa Orale
+            </button>
+            <button type="button" class="btn-ghost" style="min-height:52px;" onclick="restartArena()">
+              🔄 Rigioca Arena
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyArenaReport() {
+      const text = document.getElementById('arenaReportText').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 Punteggio copiato negli appunti!');
+      } catch (e) {
+        showToast('Seleziona e copia il riquadro nero');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ==========================================================================
+       6. TAB 3: MAPPA ORALE (LINEA DEL TEMPO + 3 BOX + MINI MAPPA SVG)
+       ========================================================================== */
+    function selectOralStage(idx) {
+      state.oralIdx = idx;
+      state.revealedBoxes = new Set();
+      renderOral();
+    }
+
+    function toggleExamHideMode() {
+      state.examHideMode = !state.examHideMode;
+      state.revealedBoxes = new Set();
+      renderOral();
+    }
+
+    function revealBox(boxKey) {
+      if (!state.examHideMode) return;
+      state.revealedBoxes.add(boxKey);
+      renderOral();
+    }
+
+    function selectByPin(pinId) {
+      const foundIdx = ORAL_STAGES.findIndex(s => s.pinId === pinId);
+      if (foundIdx !== -1) {
+        selectOralStage(foundIdx);
+        showToast(`📍 Tappa: ${ORAL_STAGES[foundIdx].name} (${ORAL_STAGES[foundIdx].year})`);
+      }
+    }
+
+    function renderOral() {
+      const layout = document.getElementById('oralLayout');
+      const st = ORAL_STAGES[state.oralIdx];
+
+      const hide1 = state.examHideMode && !state.revealedBoxes.has('b1');
+      const hide2 = state.examHideMode && !state.revealedBoxes.has('b2');
+      const hide3 = state.examHideMode && !state.revealedBoxes.has('b3');
+
+      const timelineHtml = ORAL_STAGES.map((item, i) => `
+        <button type="button" class="tl-step ${i === state.oralIdx ? 'active' : ''}" onclick="selectOralStage(${i})">
+          <span class="tl-year">${item.year}</span>
+          <span class="tl-label">${item.emoji} ${item.name}</span>
+        </button>
+      `).join('');
+
+      layout.innerHTML = `
+        <div class="timeline-bar">${timelineHtml}</div>
+
+        <div class="oral-grid">
+          <!-- 3 BOX COLORATI SUPER SINTETICI -->
+          <div class="three-boxes">
+            <div class="giant-box box-sky ${hide1 ? 'hidden-mode' : ''}" onclick="revealBox('b1')">
+              <div class="gbox-head">📍 BOX 1 • DOVE & QUANDO</div>
+              <div class="gbox-val">${st.whereWhen}</div>
+            </div>
+
+            <div class="giant-box box-green ${hide2 ? 'hidden-mode' : ''}" onclick="revealBox('b2')">
+              <div class="gbox-head">⭐ BOX 2 • COSA FANNO</div>
+              <div class="gbox-val">${st.whatDo}</div>
+            </div>
+
+            <div class="giant-box box-orange ${hide3 ? 'hidden-mode' : ''}" onclick="revealBox('b3')">
+              <div class="gbox-head">💥 BOX 3 • COME FINISCE</div>
+              <div class="gbox-val">${st.howEnds}</div>
+            </div>
+          </div>
+
+          <!-- MINI-MAPPA GEOGRAFICA SVG CLICCABILE -->
+          <div class="svg-map-card">
+            <div class="svg-map-title">🧭 Mappa Cliccabile (Tocca un luogo)</div>
+            <svg class="map-svg" viewBox="0 0 360 250" role="img" aria-label="Mappa geografica della Mesopotamia">
+              <!-- Terre emerse -->
+              <path d="M 0,0 L 360,0 L 360,250 L 290,250 L 250,205 L 180,250 L 0,250 Z" fill="#FEF3C7" />
+              <!-- Mar Mediterraneo (ovest) -->
+              <path d="M 0,95 L 88,95 L 82,250 L 0,250 Z" fill="#7DD3FC" />
+              <!-- Golfo Persico (sud-est) -->
+              <path d="M 248,202 L 325,250 L 265,250 Z" fill="#38BDF8" />
+
+              <!-- Etichette Mare -->
+              <text x="12" y="165" font-size="11" font-weight="800" fill="#0369A1">Mar</text>
+              <text x="12" y="178" font-size="11" font-weight="800" fill="#0369A1">Mediterraneo</text>
+              <text x="268" y="242" font-size="10" font-weight="800" fill="#0369A1">Golfo Persico</text>
+
+              <!-- Fiume Eufrate -->
+              <path d="M 125,65 Q 145,125 195,155 T 252,204" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round" />
+              <!-- Fiume Tigre -->
+              <path d="M 165,55 Q 195,110 220,145 T 255,204" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round" />
+              <text x="125" y="138" font-size="10" font-weight="800" fill="#0369A1">Eufrate</text>
+              <text x="206" y="112" font-size="10" font-weight="800" fill="#0369A1">Tigre</text>
+
+              <!-- PIN 1: ANATOLIA / HITTITI -->
+              <g class="map-pin" onclick="selectByPin('pin-hittiti')">
+                <circle cx="85" cy="52" r="${st.pinId === 'pin-hittiti' ? 14 : 10}" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="85" y="32" text-anchor="middle" font-size="11" font-weight="900" fill="#7F1D1D">Anatolia (Hittiti)</text>
+              </g>
+
+              <!-- PIN 2: ASSUR / NINIVE (ASSIRI) -->
+              <g class="map-pin" onclick="selectByPin('pin-assiri')">
+                <circle cx="195" cy="92" r="${st.pinId === 'pin-assiri' ? 14 : 10}" fill="#334155" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="262" y="88" text-anchor="middle" font-size="11" font-weight="900" fill="#0F172A">Assur / Ninive</text>
+              </g>
+
+              <!-- PIN 3: AKKAD (ACCADI) -->
+              <g class="map-pin" onclick="selectByPin('pin-accadi')">
+                <circle cx="198" cy="136" r="${st.pinId === 'pin-accadi' ? 14 : 10}" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="150" y="134" text-anchor="end" font-size="11" font-weight="900" fill="#4C1D95">Akkad</text>
+              </g>
+
+              <!-- PIN 4: BABILONIA -->
+              <g class="map-pin" onclick="selectByPin('pin-babilonia')">
+                <circle cx="212" cy="160" r="${st.pinId === 'pin-babilonia' ? 14 : 10}" fill="#D97706" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="168" y="168" text-anchor="end" font-size="11" font-weight="900" fill="#78350F">Babilonia</text>
+              </g>
+
+              <!-- PIN 5: UR / URUK (SUMERI) -->
+              <g class="map-pin" onclick="selectByPin('pin-sumeri')">
+                <circle cx="238" cy="186" r="${st.pinId === 'pin-sumeri' ? 14 : 10}" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5" />
+                <text x="195" y="198" text-anchor="end" font-size="11" font-weight="900" fill="#14532D">Ur / Uruk (Sumeri)</text>
+              </g>
+            </svg>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--text-muted); text-align:center;">
+              Cerchio grande = posizione attuale (${st.name})
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra inferiore: Avanti/Indietro + Modalità Interrogazione -->
+        <div class="oral-bottom-bar">
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn-ghost" ${state.oralIdx === 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="selectOralStage(${state.oralIdx - 1})">
+              ⬅️ Tappa Prima
+            </button>
+            <button type="button" class="btn-ghost" ${state.oralIdx === ORAL_STAGES.length - 1 ? 'disabled style="opacity:0.4;"' : ''} onclick="selectOralStage(${state.oralIdx + 1})">
+              Tappa Dopo ➡️
+            </button>
+          </div>
+
+          <button type="button" class="btn-exam-toggle ${state.examHideMode ? 'active' : ''}" onclick="toggleExamHideMode()">
+            ${state.examHideMode ? '👁️ Mostra tutto (Disattiva prova)' : '👁️ Modalità Interrogazione (Nascondi parole chiave)'}
+          </button>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       7. DOWNLOAD DIRETTO DEL FILE MESOPOTAMIA.HTML PER GITHUB
+       ========================================================================== */
+    function downloadHtmlFile() {
+      try {
+        const htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'mesopotamia.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('⬇️ File mesopotamia.html scaricato!');
+      } catch (e) {
+        showToast('Usa Ctrl+S (o Cmd+S) per salvare la pagina');
+      }
+    }
+
+    /* ==========================================================================
+       8. INIZIALIZZAZIONE
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDeck();
+      renderArena();
+      renderOral();
+    });
+  </script>
+</body>
+</html>
