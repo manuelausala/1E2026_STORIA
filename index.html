@@ -3,78 +3,279 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1E 2026 - Impara Giocando • History Lab</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Lexend (alta leggibilità per DSA/BES) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-
+  <title>History Lab • Classe 1E</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Lexend', Verdana, Arial, sans-serif;
+      font-family: Verdana, Arial, sans-serif;
       background-color: #FAF8F5;
       color: #1E293B;
-      letter-spacing: 0.015em;
-      line-height: 1.6;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background-color: #FFFFFF;
+      border-bottom: 3px solid #FDE68A;
+      padding: 20px 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 54px;
+      height: 54px;
+      background-color: #D97706;
+      color: #FFFFFF;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .brand h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .brand p {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .badge-game {
+      background-color: #FBBF24;
+      color: #0F172A;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 14px;
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      padding: 28px 16px;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #D97706, #EA580C);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 26px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .banner-tag {
+      display: inline-block;
+      background-color: #FDE047;
+      color: #0F172A;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .banner h2 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .banner p {
+      font-size: 15px;
+      color: #FFFBEB;
+    }
+
+    .banner-emoji {
+      font-size: 52px;
+    }
+
+    /* GRIGLIA SCHEDE */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* CARD ATTIVA */
+    .card-active {
+      display: block;
+      text-decoration: none;
+      background-color: #FFFFFF;
+      border: 4px solid #F59E0B;
+      border-radius: 22px;
+      padding: 24px;
+      color: #1E293B;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card-active:hover {
+      transform: translateY(-3px);
+      background-color: #FFFBEB;
+      box-shadow: 0 8px 18px rgba(217, 119, 6, 0.18);
+    }
+
+    /* CARD IN ARRIVO */
+    .card-soon {
+      background-color: #F1F5F9;
+      border: 2px dashed #CBD5E1;
+      border-radius: 22px;
+      padding: 24px;
+      color: #475569;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: #FEF3C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .card-soon .card-icon {
+      background-color: #E2E8F0;
+    }
+
+    .status-ready {
+      background-color: #D1FAE5;
+      color: #065F46;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .status-soon {
+      background-color: #E2E8F0;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .card-soon .card-title {
+      color: #334155;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+
+    .card-cta {
+      display: inline-block;
+      background-color: #D97706;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 10px 18px;
+      border-radius: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 13px;
+      color: #64748B;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- INTESTAZIONE -->
-  <header class="bg-white border-b-2 border-amber-200/80 shadow-sm">
-    <div class="max-w-4xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-amber-600 text-white flex items-center justify-center text-3xl shadow-sm">
-          🏛️
-        </div>
+  <header>
+    <div class="container header-content">
+      <div class="brand">
+        <div class="brand-icon">🏛️</div>
         <div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            History Lab • Classe 1E
-          </h1>
-          <p class="text-sm sm:text-base text-slate-600 font-medium">
-            Carte potere, sfide rapide e mappe per l'orale
-          </p>
+          <h1>History Lab • Classe 1E</h1>
+          <p>Carte potere, sfide rapide e mappe per l'orale</p>
         </div>
       </div>
-
-      <div class="px-4 py-2 rounded-2xl bg-amber-400 text-slate-950 font-black text-sm sm:text-base tracking-wide shadow-sm flex items-center gap-2 -rotate-1">
-        <span>🎮</span>
-        <span>IMPARA GIOCANDO!</span>
-      </div>
+      <div class="badge-game">🎮 IMPARA GIOCANDO!</div>
     </div>
   </header>
 
-  <!-- CONTENUTO PRINCIPALE -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 space-y-7">
-
-    <!-- BANNER -->
-    <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-rose-600 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="space-y-1.5 text-center sm:text-left">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-300 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
-          ✨ Laboratorio di Storia
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-black tracking-tight">
-          Conquista la Storia! 🚀
-        </h2>
-        <p class="text-amber-50 text-sm sm:text-base font-medium">
-          Sblocca le Carte Potere, sfida l'Arena in 10 round e usa la Mappa Tattica per l'interrogazione orale.
-        </p>
+  <main class="container">
+    <div class="banner">
+      <div>
+        <span class="banner-tag">✨ Laboratorio di Storia</span>
+        <h2>Conquista la Storia! 🚀</h2>
+        <p>Sblocca le Carte Potere, sfida l'Arena in 10 round e usa la Mappa Tattica per l'orale.</p>
       </div>
-      <div class="text-5xl sm:text-6xl select-none">
-        ⚔️
-      </div>
+      <div class="banner-emoji">⚔️</div>
     </div>
 
-    <!-- GRIGLIA ATTIVITÀ -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div class="grid">
+      <!-- ATTIVITÀ 1: ATTIVA -->
+      <a href="mesopotamia.html" class="card-active">
+        <div class="card-top">
+          <div class="card-icon">🏺</div>
+          <span class="status-ready">Disponibile</span>
+        </div>
+        <h3 class="card-title">1. Sumeri, Accadi, Babilonesi, Hittiti e Assiri</h3>
+        <p class="card-desc">
+          7 Carte Potere da sbloccare, Arena Sfida da 10 round e Mappa Orale interattiva con linea del tempo.
+        </p>
+        <span class="card-cta">Inizia la missione ➡️</span>
+      </a>
 
-      <!-- ATTIVITÀ 1: MESOPOTAMIA (ATTIVA -> mesopotamia.html) -->
-      <a
-        href="mesopotamia.html"
-        class="group block bg-white hover:bg-amber-50/70 border-4 border-amber-300 hover:border-amber-500 rounded-3xl p-6 shadow-sm hover:shadow-md transition"
-      >
-        <div class="flex items-start justify-between mb-4">
-          <span class="w-14 h-14 rounded-2xl bg-amber-1
+      <!-- ATTIVITÀ 2: PREDISPOSIZIONE -->
+      <div
