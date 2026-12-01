@@ -6,7 +6,7 @@
   <title>MESOPOTAMIA CLASH • Storia in 60 Secondi</title>
   <style>
     /* ==========================================================================
-       1. DESIGN SYSTEM & VARIABILI (Card Game Style - High Contrast, Zero Stress)
+       1. DESIGN SYSTEM & VARIABILI (High-Contrast Gaming Theme)
        ========================================================================== */
     :root {
       --bg-page: #F8FAFC;
@@ -33,14 +33,14 @@
       --orange-text: #7C2D12;
 
       --sky-bg: #E0F2FE;
-      --sky-border: #0284C4;
+      --sky-border: #0284C7;
       --sky-text: #0C4A6E;
 
-      --radius-xl: 20px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.09);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
     }
 
     * {
@@ -294,15 +294,30 @@
     }
 
     /* ==========================================================================
-       4. TAB 1: POWER CARDS (CARTE COLLEZIONABILI STILE CLASH)
+       4. TAB 1: POWER CARDS (UNA SOLA CARTA GRANDE AL CENTRO)
        ========================================================================== */
+    .cards-stage {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
     .cards-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.65rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-counter-pill {
+      background: var(--brand-soft);
+      border: 2px solid #93C5FD;
+      color: var(--brand-dark);
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
     }
 
     .btn-ghost {
@@ -314,34 +329,74 @@
       font-size: 0.84rem;
     }
 
-    .btn-ghost:hover {
+    .btn-ghost:hover:not(:disabled) {
       border-color: var(--brand-primary);
       background: var(--brand-soft);
     }
 
-    .deck-grid {
+    .btn-ghost:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .deck-dots {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .deck-dot {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 3px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .deck-dot.unlocked {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: var(--gold-text);
+    }
+
+    .deck-dot.current {
+      background: var(--brand-primary);
+      border-color: var(--brand-dark);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .deck-dot.current.unlocked {
+      background: #D97706;
+      border-color: #78350F;
+      color: #FFFFFF;
     }
 
     .power-card {
       background: var(--bg-card);
-      border: 3px solid var(--border-subtle);
+      border: 4px solid var(--border-subtle);
       border-radius: var(--radius-xl);
-      padding: 1.15rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.5rem 1.35rem;
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 1.1rem;
       transition: transform 0.2s, border-color 0.25s, box-shadow 0.25s;
     }
 
     .power-card.unlocked {
-      border: 3px solid var(--gold-border);
-      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 38%);
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.18);
+      border: 4px solid var(--gold-border);
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 35%);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.22);
     }
 
     .pcard-top {
@@ -352,13 +407,13 @@
     }
 
     .pcard-era {
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 900;
-      padding: 0.25rem 0.65rem;
+      padding: 0.3rem 0.75rem;
       border-radius: 999px;
       background: var(--bg-soft);
       color: var(--text-muted);
-      border: 1.5px solid var(--border-subtle);
+      border: 2px solid var(--border-subtle);
     }
 
     .power-card.unlocked .pcard-era {
@@ -368,7 +423,7 @@
     }
 
     .pcard-status {
-      font-size: 0.76rem;
+      font-size: 0.82rem;
       font-weight: 900;
       color: var(--text-muted);
     }
@@ -380,16 +435,16 @@
     .pcard-hero {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.9rem;
     }
 
     .pcard-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
       background: var(--bg-soft);
       border: 2px solid var(--border-subtle);
-      font-size: 1.9rem;
+      font-size: 2.25rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -402,7 +457,7 @@
     }
 
     .pcard-name {
-      font-size: 1.15rem;
+      font-size: 1.38rem;
       font-weight: 900;
       color: #0F172A;
     }
@@ -412,30 +467,30 @@
       background: var(--bg-soft);
       border: 2px dashed #94A3B8;
       border-radius: var(--radius-lg);
-      padding: 0.85rem;
+      padding: 1.1rem;
     }
 
     .gate-q {
-      font-size: 0.88rem;
-      font-weight: 800;
+      font-size: 1.02rem;
+      font-weight: 900;
       color: #1E293B;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.8rem;
       text-align: center;
     }
 
     .gate-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
+      gap: 0.65rem;
     }
 
     .gate-opt {
       background: #FFFFFF;
-      border: 2px solid #93C5FD;
+      border: 3px solid #93C5FD;
       color: var(--brand-dark);
-      font-size: 0.84rem;
-      padding: 0.55rem 0.4rem;
-      min-height: 48px;
+      font-size: 0.94rem;
+      padding: 0.75rem 0.5rem;
+      min-height: 56px;
     }
 
     .gate-opt:hover {
@@ -444,8 +499,8 @@
     }
 
     .gate-nudge {
-      margin-top: 0.45rem;
-      font-size: 0.78rem;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: var(--orange-text);
       text-align: center;
@@ -456,27 +511,76 @@
     .pills-stack {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.55rem;
     }
 
     .stat-pill-row {
       background: var(--bg-soft);
       border-radius: var(--radius-md);
-      padding: 0.5rem 0.7rem;
-      font-size: 0.86rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: #0F172A;
-      border-left: 4px solid var(--gold-border);
+      border-left: 5px solid var(--gold-border);
     }
 
     .oral-bomb {
       background: var(--green-bg);
       border: 2px solid var(--green-border);
       border-radius: var(--radius-md);
-      padding: 0.55rem 0.75rem;
-      font-size: 0.83rem;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--green-text);
+    }
+
+    .btn-quick-next {
+      background: #D97706;
+      color: #FFFFFF;
+      border: 2px solid #92400E;
+      font-size: 0.94rem;
+      padding: 0.75rem 1rem;
+      width: 100%;
+    }
+
+    .btn-quick-next:hover {
+      background: #B45309;
+    }
+
+    .cards-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .btn-card-nav {
+      background: var(--bg-card);
+      border: 3px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 1rem;
+      min-height: 56px;
+      padding: 0.8rem 1rem;
+    }
+
+    .btn-card-nav:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background: var(--brand-soft);
+    }
+
+    .btn-card-nav.primary-nav {
+      background: var(--brand-primary);
+      border-color: var(--brand-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-card-nav.primary-nav:hover:not(:disabled) {
+      background: #1D4ED8;
+    }
+
+    .btn-card-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     /* ==========================================================================
@@ -705,7 +809,6 @@
       gap: 1.15rem;
     }
 
-    /* Linea del tempo orizzontale */
     .timeline-bar {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -744,7 +847,6 @@
       font-weight: 900;
     }
 
-    /* Griglia Mappa Visiva: 3 Box Giganti + Mini Mappa SVG */
     .oral-grid {
       display: grid;
       grid-template-columns: 1.25fr 1fr;
@@ -803,7 +905,6 @@
       font-weight: 900;
     }
 
-    /* Modalità Interrogazione: copre le parole chiave fino al clic */
     .giant-box.hidden-mode .gbox-val {
       background: rgba(15, 23, 42, 0.14);
       color: transparent;
@@ -821,7 +922,6 @@
       color: #0F172A;
     }
 
-    /* Mini Mappa SVG Interattiva */
     .svg-map-card {
       background: var(--bg-card);
       border: 3px solid var(--border-subtle);
@@ -967,7 +1067,7 @@
     <nav class="nav-tabs" aria-label="Modalità principali">
       <button type="button" class="nav-tab active" data-tab="cards" onclick="switchTab('cards')">
         <span class="tab-title">🃏 CARTE POTERE (7)</span>
-        <span class="tab-sub">Sblocca i 7 mazzi</span>
+        <span class="tab-sub">Una scheda alla volta</span>
       </button>
       <button type="button" class="nav-tab" data-tab="arena" onclick="switchTab('arena')">
         <span class="tab-title">🎮 ARENA SFIDA (10 ROUND)</span>
@@ -980,18 +1080,29 @@
     </nav>
 
     <!-- ========================================================================
-         TAB 1: CARTE POTERE (7)
+         TAB 1: CARTE POTERE (7 - UNA PER VOLTA)
          ======================================================================== -->
     <section id="panel-cards" class="view-panel active">
-      <div class="cards-toolbar">
-        <div style="font-weight:800; font-size:0.9rem; color:var(--text-muted);">
-          Rispondi al mini-quiz lampo su ogni carta per sbloccarla!
+      <div class="cards-stage">
+        <div class="cards-toolbar">
+          <span class="card-counter-pill" id="cardCounterPill">Carta 1 di 7</span>
+          <button type="button" class="btn-ghost" id="btnUnlockCurrent" onclick="unlockCurrentCard()">
+            🔓 Sblocca subito
+          </button>
         </div>
-        <button type="button" class="btn-ghost" onclick="unlockAllCards()">
-          🔓 Sblocca tutte subito
-        </button>
+
+        <div class="deck-dots" id="deckDots" aria-label="Seleziona carta"></div>
+        <div id="singleCardSlot"></div>
+
+        <div class="cards-nav-row">
+          <button type="button" class="btn-card-nav" id="btnPrevCard" onclick="prevPowerCard()">
+            ⬅️ Precedente
+          </button>
+          <button type="button" class="btn-card-nav primary-nav" id="btnNextCard" onclick="nextPowerCard()">
+            Successiva ➡️
+          </button>
+        </div>
       </div>
-      <div class="deck-grid" id="deckGrid"></div>
     </section>
 
     <!-- ========================================================================
@@ -1017,9 +1128,9 @@
        ========================================================================== */
     const state = {
       xp: 0,
+      currentCardIdx: 0,
       unlockedCards: new Set(),
-      mode: 'relax', // 'relax' | 'turbo'
-      // Arena Sfida (10 Round)
+      mode: 'relax',
       roundIdx: 0,
       combo: 0,
       maxCombo: 0,
@@ -1029,7 +1140,6 @@
       turboSeconds: 60,
       turboTimerId: null,
       turboExpired: false,
-      // Mappa Orale
       oralIdx: 0,
       examHideMode: false,
       revealedBoxes: new Set()
@@ -1146,9 +1256,7 @@
       }
     ];
 
-    // 10 ROUND VARIATI PER L'ARENA SFIDA
     const ARENA_ROUNDS = [
-      // Round 1-4: CHI È? (3 pulsanti grandi)
       {
         type: 'chi',
         badge: 'ROUND 1/10 • 🔍 CHI È?',
@@ -1193,7 +1301,6 @@
         ],
         hint: 'La prima capitale si chiamava proprio Assur!'
       },
-      // Round 5-7: VERO O TRAPPOLA? (2 pulsantoni)
       {
         type: 'tf',
         badge: 'ROUND 5/10 • ⚡ VERO O TRAPPOLA?',
@@ -1215,7 +1322,6 @@
         isTrue: true,
         hint: 'È VERO! Così finì l’Impero Neobabilonese di Nabucodonosor II.'
       },
-      // Round 8-10: METTI IN ORDINE! (Quale viene PRIMA nella storia?)
       {
         type: 'order',
         badge: 'ROUND 8/10 • ⏳ QUALE VIENE PRIMA?',
@@ -1248,7 +1354,6 @@
       }
     ];
 
-    // TAPPE PER LA MAPPA ORALE (3 BOX MASSIMO 4-5 PAROLE CIASCUNO + PIN SVG)
     const ORAL_STAGES = [
       {
         year: '3000 a.C.',
@@ -1307,25 +1412,40 @@
     ];
 
     /* ==========================================================================
-       3. NOTIFICHE, XP E MODALITÀ RELAX / TURBO 60S
+       3. HUD, TOAST, NAVIGAZIONE & MODALITÀ RELAX / TURBO 60s
        ========================================================================== */
     let toastTimer = null;
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
     }
 
-    function addXP(amount, label) {
-      state.xp += amount;
+    function addXP(points, msg) {
+      state.xp += points;
       document.getElementById('uiXp').textContent = state.xp;
-      showToast(label || `+${amount} XP!`);
+      showToast(msg || `⚡ +${points} XP!`);
     }
 
     function updateCardsCounter() {
       document.getElementById('uiUnlocked').textContent = state.unlockedCards.size;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `panel-${tabName}`);
+      });
+
+      if (tabName === 'arena' && state.mode === 'turbo' && state.roundIdx < ARENA_ROUNDS.length && !state.turboExpired) {
+        startTurboTimer();
+      } else {
+        stopTurboTimer();
+      }
     }
 
     function setGameMode(newMode) {
@@ -1334,11 +1454,15 @@
       document.getElementById('btnModeTurbo').classList.toggle('active', newMode === 'turbo');
 
       if (newMode === 'turbo') {
-        startTurboTimer();
-        showToast('⏱️ Modalità Turbo 60s attiva!');
+        state.turboExpired = false;
+        showToast('⏱️ Modalità Turbo 60s attivata!');
+        if (document.getElementById('panel-arena').classList.contains('active')) {
+          startTurboTimer();
+        }
       } else {
         stopTurboTimer();
-        showToast('😎 Modalità Relax attiva!');
+        state.turboExpired = false;
+        showToast('😎 Modalità Relax: nessuna fretta!');
       }
       renderArena();
     }
@@ -1348,14 +1472,9 @@
       state.turboSeconds = 60;
       state.turboExpired = false;
       state.turboTimerId = setInterval(() => {
-        if (state.roundIdx >= ARENA_ROUNDS.length) {
-          stopTurboTimer();
-          return;
-        }
         state.turboSeconds--;
-        const timerEl = document.getElementById('turboTimerBadge');
-        if (timerEl) timerEl.textContent = `⏱️ ${state.turboSeconds}s`;
-
+        const badge = document.getElementById('turboTimerBadge');
+        if (badge) badge.textContent = `⏱️ ${state.turboSeconds}s`;
         if (state.turboSeconds <= 0) {
           stopTurboTimer();
           state.turboExpired = true;
@@ -1371,56 +1490,103 @@
       }
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll('.view-panel').forEach(panel => {
-        panel.classList.toggle('active', panel.id === `panel-${tabName}`);
-      });
-    }
-
     /* ==========================================================================
-       4. TAB 1: CARTE POTERE (7)
+       4. TAB 1: CARTE POTERE (UNA SOLA SCHEDA ALLA VOLTA)
        ========================================================================== */
     function renderDeck() {
-      const grid = document.getElementById('deckGrid');
-      grid.innerHTML = POWER_CARDS.map(card => {
-        const isUnlocked = state.unlockedCards.has(card.id);
-        return `
-          <article class="power-card ${isUnlocked ? 'unlocked' : ''}" id="pcard-${card.id}">
-            <div>
-              <div class="pcard-top">
-                <span class="pcard-era">${card.era}</span>
-                <span class="pcard-status">${isUnlocked ? '⭐ SBLOCCATA' : '🔒 BLOCCATA'}</span>
-              </div>
-              <div class="pcard-hero" style="margin-top:0.65rem;">
-                <div class="pcard-avatar">${card.emoji}</div>
-                <h3 class="pcard-name">${card.name}</h3>
-              </div>
-            </div>
+      const idx = state.currentCardIdx;
+      const total = POWER_CARDS.length;
+      const card = POWER_CARDS[idx];
+      const isUnlocked = state.unlockedCards.has(card.id);
 
-            ${isUnlocked ? `
-              <div class="pills-stack">
-                ${card.pills.map(p => `<div class="stat-pill-row">${p}</div>`).join('')}
-              </div>
-              <div class="oral-bomb">🗣️ Orale: ${card.bomb}</div>
-            ` : `
-              <div class="unlock-gate">
-                <div class="gate-q">⚡ ${card.gateQ}</div>
-                <div class="gate-btns">
-                  ${card.gateOpts.map((opt, idx) => `
-                    <button type="button" class="gate-opt" onclick="tryUnlockCard(${card.id}, ${idx})">
-                      ${opt}
-                    </button>
-                  `).join('')}
-                </div>
-                <div class="gate-nudge" id="nudge-${card.id}">Colpo schivato! Riprova l'altro pulsante 😉</div>
-              </div>
-            `}
-          </article>
+      document.getElementById('cardCounterPill').textContent = `Carta ${idx + 1} di ${total}`;
+
+      const unlockBtn = document.getElementById('btnUnlockCurrent');
+      if (isUnlocked) {
+        unlockBtn.textContent = '⭐ Carta già sbloccata';
+        unlockBtn.disabled = true;
+      } else {
+        unlockBtn.textContent = '🔓 Sblocca subito';
+        unlockBtn.disabled = false;
+      }
+
+      document.getElementById('deckDots').innerHTML = POWER_CARDS.map((item, i) => {
+        const unlocked = state.unlockedCards.has(item.id);
+        const current = i === idx;
+        return `
+          <button
+            type="button"
+            class="deck-dot ${unlocked ? 'unlocked' : ''} ${current ? 'current' : ''}"
+            title="${i + 1}. ${item.name}"
+            onclick="goToPowerCard(${i})"
+          >
+            ${unlocked ? '⭐' : ''}${i + 1}
+          </button>
         `;
       }).join('');
+
+      const isLastCard = idx === total - 1;
+      document.getElementById('singleCardSlot').innerHTML = `
+        <article class="power-card ${isUnlocked ? 'unlocked' : ''}" id="pcard-${card.id}">
+          <div>
+            <div class="pcard-top">
+              <span class="pcard-era">${card.era}</span>
+              <span class="pcard-status">${isUnlocked ? '⭐ SBLOCCATA' : '🔒 BLOCCATA'}</span>
+            </div>
+            <div class="pcard-hero" style="margin-top:0.8rem;">
+              <div class="pcard-avatar">${card.emoji}</div>
+              <h3 class="pcard-name">${card.name}</h3>
+            </div>
+          </div>
+
+          ${isUnlocked ? `
+            <div class="pills-stack">
+              ${card.pills.map(p => `<div class="stat-pill-row">${p}</div>`).join('')}
+            </div>
+            <div class="oral-bomb">🗣️ Orale: ${card.bomb}</div>
+            <button type="button" class="btn-quick-next" onclick="${isLastCard ? "switchTab('arena')" : 'nextPowerCard()'}">
+              ${isLastCard ? '🎮 Vai all’Arena Sfida (10 Round) ➡️' : 'Vai alla prossima carta ➡️'}
+            </button>
+          ` : `
+            <div class="unlock-gate">
+              <div class="gate-q">⚡ ${card.gateQ}</div>
+              <div class="gate-btns">
+                ${card.gateOpts.map((opt, optIndex) => `
+                  <button type="button" class="gate-opt" onclick="tryUnlockCard(${card.id}, ${optIndex})">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="gate-nudge" id="nudge-${card.id}">Colpo schivato! Riprova l'altro pulsante 😉</div>
+            </div>
+          `}
+        </article>
+      `;
+
+      document.getElementById('btnPrevCard').disabled = idx === 0;
+      const nextBtn = document.getElementById('btnNextCard');
+      nextBtn.textContent = isLastCard ? 'Arena Sfida 🎮' : 'Successiva ➡️';
+    }
+
+    function prevPowerCard() {
+      if (state.currentCardIdx > 0) {
+        state.currentCardIdx--;
+        renderDeck();
+      }
+    }
+
+    function nextPowerCard() {
+      if (state.currentCardIdx < POWER_CARDS.length - 1) {
+        state.currentCardIdx++;
+        renderDeck();
+      } else {
+        switchTab('arena');
+      }
+    }
+
+    function goToPowerCard(index) {
+      state.currentCardIdx = index;
+      renderDeck();
     }
 
     function tryUnlockCard(cardId, optIdx) {
@@ -1437,12 +1603,20 @@
       }
     }
 
-    function unlockAllCards() {
-      POWER_CARDS.forEach(c => state.unlockedCards.add(c.id));
+    function unlockCurrentCard() {
+      const card = POWER_CARDS[state.currentCardIdx];
+      if (!card || state.unlockedCards.has(card.id)) return;
+      state.unlockedCards.add(card.id);
       updateCardsCounter();
       renderDeck();
-      showToast('🔓 Tutte e 7 le carte sbloccate!');
+      showToast(`🔓 Carta ${card.name} sbloccata!`);
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('panel-cards').classList.contains('active')) return;
+      if (e.key === 'ArrowLeft') prevPowerCard();
+      if (e.key === 'ArrowRight') nextPowerCard();
+    });
 
     /* ==========================================================================
        5. TAB 2: ARENA SFIDA (10 ROUND + COMBO STREAK)
@@ -1723,7 +1897,6 @@ Punti XP Totali: ${state.xp} XP
         <div class="timeline-bar">${timelineHtml}</div>
 
         <div class="oral-grid">
-          <!-- 3 BOX COLORATI SUPER SINTETICI -->
           <div class="three-boxes">
             <div class="giant-box box-sky ${hide1 ? 'hidden-mode' : ''}" onclick="revealBox('b1')">
               <div class="gbox-head">📍 BOX 1 • DOVE & QUANDO</div>
@@ -1741,54 +1914,42 @@ Punti XP Totali: ${state.xp} XP
             </div>
           </div>
 
-          <!-- MINI-MAPPA GEOGRAFICA SVG CLICCABILE -->
           <div class="svg-map-card">
             <div class="svg-map-title">🧭 Mappa Cliccabile (Tocca un luogo)</div>
             <svg class="map-svg" viewBox="0 0 360 250" role="img" aria-label="Mappa geografica della Mesopotamia">
-              <!-- Terre emerse -->
               <path d="M 0,0 L 360,0 L 360,250 L 290,250 L 250,205 L 180,250 L 0,250 Z" fill="#FEF3C7" />
-              <!-- Mar Mediterraneo (ovest) -->
               <path d="M 0,95 L 88,95 L 82,250 L 0,250 Z" fill="#7DD3FC" />
-              <!-- Golfo Persico (sud-est) -->
               <path d="M 248,202 L 325,250 L 265,250 Z" fill="#38BDF8" />
 
-              <!-- Etichette Mare -->
               <text x="12" y="165" font-size="11" font-weight="800" fill="#0369A1">Mar</text>
               <text x="12" y="178" font-size="11" font-weight="800" fill="#0369A1">Mediterraneo</text>
               <text x="268" y="242" font-size="10" font-weight="800" fill="#0369A1">Golfo Persico</text>
 
-              <!-- Fiume Eufrate -->
               <path d="M 125,65 Q 145,125 195,155 T 252,204" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round" />
-              <!-- Fiume Tigre -->
               <path d="M 165,55 Q 195,110 220,145 T 255,204" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round" />
               <text x="125" y="138" font-size="10" font-weight="800" fill="#0369A1">Eufrate</text>
               <text x="206" y="112" font-size="10" font-weight="800" fill="#0369A1">Tigre</text>
 
-              <!-- PIN 1: ANATOLIA / HITTITI -->
               <g class="map-pin" onclick="selectByPin('pin-hittiti')">
                 <circle cx="85" cy="52" r="${st.pinId === 'pin-hittiti' ? 14 : 10}" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5" />
                 <text x="85" y="32" text-anchor="middle" font-size="11" font-weight="900" fill="#7F1D1D">Anatolia (Hittiti)</text>
               </g>
 
-              <!-- PIN 2: ASSUR / NINIVE (ASSIRI) -->
               <g class="map-pin" onclick="selectByPin('pin-assiri')">
                 <circle cx="195" cy="92" r="${st.pinId === 'pin-assiri' ? 14 : 10}" fill="#334155" stroke="#FFFFFF" stroke-width="2.5" />
                 <text x="262" y="88" text-anchor="middle" font-size="11" font-weight="900" fill="#0F172A">Assur / Ninive</text>
               </g>
 
-              <!-- PIN 3: AKKAD (ACCADI) -->
               <g class="map-pin" onclick="selectByPin('pin-accadi')">
                 <circle cx="198" cy="136" r="${st.pinId === 'pin-accadi' ? 14 : 10}" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2.5" />
                 <text x="150" y="134" text-anchor="end" font-size="11" font-weight="900" fill="#4C1D95">Akkad</text>
               </g>
 
-              <!-- PIN 4: BABILONIA -->
               <g class="map-pin" onclick="selectByPin('pin-babilonia')">
                 <circle cx="212" cy="160" r="${st.pinId === 'pin-babilonia' ? 14 : 10}" fill="#D97706" stroke="#FFFFFF" stroke-width="2.5" />
                 <text x="168" y="168" text-anchor="end" font-size="11" font-weight="900" fill="#78350F">Babilonia</text>
               </g>
 
-              <!-- PIN 5: UR / URUK (SUMERI) -->
               <g class="map-pin" onclick="selectByPin('pin-sumeri')">
                 <circle cx="238" cy="186" r="${st.pinId === 'pin-sumeri' ? 14 : 10}" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5" />
                 <text x="195" y="198" text-anchor="end" font-size="11" font-weight="900" fill="#14532D">Ur / Uruk (Sumeri)</text>
@@ -1800,7 +1961,6 @@ Punti XP Totali: ${state.xp} XP
           </div>
         </div>
 
-        <!-- Barra inferiore: Avanti/Indietro + Modalità Interrogazione -->
         <div class="oral-bottom-bar">
           <div style="display:flex; gap:0.5rem;">
             <button type="button" class="btn-ghost" ${state.oralIdx === 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="selectOralStage(${state.oralIdx - 1})">
